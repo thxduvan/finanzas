@@ -10,5 +10,12 @@ class GastoModel{
         
     }
 
+    static async crearGastos(){
+        const [resultad] = await database.query("insert into movimientos ")
+        //[datos][metadatos]
+        console.log(resultad)
+        return resultad
+    }
+
 }
 module.exports = GastoModel 

@@ -5,7 +5,7 @@ fetch('http://localhost:4000/api/categoria')
         .then(datos => {
 
             for (i=0;i < datos.length; i ++){
-                categoria.innerHTML += `<option>${datos[i].nombre} </option>`
+                categoria.innerHTML += `<option value ="${[datos[i].id_categoria]}">${datos[i].nombre} </option>`
             }
         })
 
