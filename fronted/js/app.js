@@ -1,5 +1,13 @@
+const { fork } = require("node:cluster")
+const { FORMERR } = require("node:dns")
+
+let monto = document.getElementById("monto")
+let fecha = document.getElementById("fecha")
 const categoria = document.getElementById('categoria')
 const gastos = document.getElementById(`gastos`)
+
+
+
 fetch('http://localhost:4000/api/categoria')
     .then(respuesta => respuesta.json())
         .then(datos => {
@@ -27,3 +35,22 @@ fetch(`http://localhost:4000/api/gastos`)
             </div>`
             }
         })
+
+        function guardarGasto(){
+            
+            const formulario = {
+            monto: monto.valueAsNumber,
+            fecha: fecha.value,
+            ategoria: categoria.value}
+
+            fetch("http://localhost:4000/api/gastos",{
+                method: 'POST',
+                headers: {
+                    'content-Type':'aplication/json'
+                },
+                body: JSON.stringify(formulario)
+            })
+
+            console.log(formulario)
+        }
+
