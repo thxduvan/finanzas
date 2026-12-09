@@ -1,6 +1,3 @@
-const { fork } = require("node:cluster")
-const { FORMERR } = require("node:dns")
-
 let monto = document.getElementById("monto")
 let fecha = document.getElementById("fecha")
 const categoria = document.getElementById('categoria')
@@ -36,21 +33,38 @@ fetch(`http://localhost:4000/api/gastos`)
             }
         })
 
-        function guardarGasto(){
-            
-            const formulario = {
-            monto: monto.valueAsNumber,
-            fecha: fecha.value,
-            ategoria: categoria.value}
-
-            fetch("http://localhost:4000/api/gastos",{
-                method: 'POST',
-                headers: {
-                    'content-Type':'aplication/json'
-                },
-                body: JSON.stringify(formulario)
-            })
-
-            console.log(formulario)
-        }
-
+        async function guardarGasto(event) {
+            if (event) event.preventDefault();
+ 
+              const formulario = {
+                monto: monto.valueAsNumber,
+                fecha: fecha.value,
+            categoria: categoria.value,
+   
+        };
+ console.log(formulario);
+ 
+  try {
+    const respuesta = await fetch("http://localhost:4000/api/gastos", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formulario),
+    });
+ 
+    const data = await respuesta.json();
+ 
+    if (!respuesta.ok) {
+      console.error("Error del servidor:", data);
+      return;
+    }
+ 
+    console.log("Guardado en BD:", data);
+    monto.value = "";
+    fecha.value = "";
+  } catch (error) {
+    console.error("Error de red al enviar gasto:", error);
+  }
+}
+ 

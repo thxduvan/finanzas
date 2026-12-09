@@ -7,7 +7,7 @@ router.get("/gastos", controlador.obtenerGastos),
 
 router.get("/categoria", controlar.obtenerCategorias)
 
-///router.post("gastos", controlador.crearGastos)
+router.post("/gastos", controlador.agregarGasto)
 
 module.exports = router
 
